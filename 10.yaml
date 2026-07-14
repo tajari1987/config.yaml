@@ -1,0 +1,58 @@
+# config.yaml
+# Configuration file for the hybrid NIDS framework
+
+# Random seeds
+random_seed: 42
+
+# Data settings
+data:
+  cicids2017:
+    raw_path: "data/cicids2017_raw.csv"
+    processed_dir: "data/cicids2017_preprocessed"
+    label_col: "Label"
+    normal_label: "BENIGN"
+    test_size: 0.15
+    val_size: 0.15
+  
+  unsw_nb15:
+    raw_path: "data/unsw_nb15_raw.csv"
+    processed_dir: "data/unsw_nb15_preprocessed"
+    label_col: "label"
+    normal_label: 0
+    test_size: 0.15
+    val_size: 0.15
+
+# VAE model settings
+vae:
+  input_dim: 80
+  latent_dim: 16
+  hidden_dims: [128, 64, 32]
+  beta: 1.5
+  dropout: 0.2
+  
+# Training settings
+training:
+  batch_size: 256
+  learning_rate: 0.001
+  weight_decay: 0.00005
+  max_epochs: 200
+  patience: 20
+
+# Robust covariance settings
+robust_covariance:
+  support_fraction: 0.75  # MCD subset size (breakdown point = 0.25)
+
+# Composite scorer settings
+composite_scorer:
+  lambda_weight: 0.4  # Weight for reconstruction probability
+
+# Threshold selection (GPD)
+threshold:
+  gpd_percentile: 95
+  target_fpr: 0.01
+
+# Output settings
+output:
+  models_dir: "models"
+  figures_dir: "figures"
+  results_dir: "results"
